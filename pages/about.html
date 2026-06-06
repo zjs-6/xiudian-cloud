@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>关于我们 · 绣典云端</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700;800;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/main.css">
+<style>
+.vision-card { background: linear-gradient(135deg, var(--ink), var(--ink-light)); color: var(--silk-bg); border-radius: 20px; padding: 48px 40px; margin-bottom: 56px; position: relative; overflow: hidden; box-shadow: 0 18px 40px rgba(45,36,25,0.25); }
+.vision-card::before { content: "❖"; position: absolute; right: 30px; top: 20px; font-size: 200px; color: rgba(212,164,54,0.08); line-height: 1; }
+.vision-card::after { content: "VISION"; position: absolute; left: 40px; bottom: 20px; font-family: var(--font-serif); font-size: 80px; font-weight: 900; color: rgba(212,164,54,0.06); letter-spacing: 8px; }
+.vision-card .v-label { display: inline-block; padding: 4px 14px; background: linear-gradient(135deg, var(--vermilion), var(--gold)); color: #fff; border-radius: 999px; font-size: 12px; letter-spacing: 2px; margin-bottom: 18px; }
+.vision-card .v-title { font-family: var(--font-serif); font-size: 32px; letter-spacing: 4px; line-height: 1.4; margin-bottom: 20px; color: #fff; max-width: 800px; }
+.vision-card .v-text { font-size: 15px; line-height: 2; color: rgba(245,239,224,0.85); max-width: 780px; }
+
+/* 团队 */
+.team-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 28px; margin-bottom: 56px; }
+.team-card { background: #fff; border: 1px solid rgba(212,164,54,0.3); border-radius: 18px; padding: 32px; display: flex; gap: 24px; align-items: flex-start; transition: all .3s; box-shadow: 0 6px 18px rgba(45,36,25,0.06); }
+.team-card:hover { transform: translateY(-6px); border-color: var(--gold); box-shadow: 0 18px 38px rgba(45,36,25,0.12); }
+.team-avatar { width: 90px; height: 90px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: var(--font-serif); font-size: 36px; color: #fff; font-weight: 700; flex-shrink: 0; box-shadow: 0 8px 18px rgba(0,0,0,0.15); }
+.ta-1 { background: linear-gradient(135deg, var(--vermilion), var(--gold)); }
+.ta-2 { background: linear-gradient(135deg, #6B4FBB, #2A5298); }
+.team-info { flex: 1; }
+.team-name { font-family: var(--font-serif); font-size: 22px; color: var(--ink); letter-spacing: 2px; margin-bottom: 4px; }
+.team-role { font-size: 13px; color: var(--vermilion); letter-spacing: 1.5px; margin-bottom: 14px; }
+.team-school { display: inline-block; padding: 3px 10px; background: var(--silk-paper); border: 1px solid rgba(212,164,54,0.4); color: var(--ink-light); font-size: 12px; border-radius: 999px; margin-bottom: 14px; letter-spacing: 1px; }
+.team-desc { font-size: 13px; line-height: 1.85; color: var(--ink-light); }
+.team-skills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+.team-skills span { padding: 3px 10px; background: linear-gradient(135deg, rgba(200,57,43,0.1), rgba(212,164,54,0.1)); color: var(--vermilion); font-size: 11px; border-radius: 4px; letter-spacing: 1px; }
+
+/* 致谢 */
+.thanks-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+.thanks-card { padding: 20px; background: linear-gradient(160deg, #fff, var(--silk-paper)); border: 1px solid rgba(212,164,54,0.25); border-radius: 12px; text-align: center; transition: all .25s; }
+.thanks-card:hover { transform: translateY(-3px); border-color: var(--gold); }
+.thanks-card .tc-icon { font-size: 28px; margin-bottom: 10px; }
+.thanks-card .tc-name { font-family: var(--font-serif); font-size: 15px; color: var(--ink); letter-spacing: 2px; margin-bottom: 4px; }
+.thanks-card .tc-role { font-size: 11px; color: var(--ink-soft); letter-spacing: 1px; }
+
+.copyright-block { margin-top: 56px; padding: 32px; background: var(--silk-paper); border-radius: 16px; border: 1px dashed rgba(45,36,25,0.2); text-align: center; }
+.copyright-block .cp-title { font-family: var(--font-serif); font-size: 18px; color: var(--ink); letter-spacing: 3px; margin-bottom: 10px; }
+.copyright-block p { font-size: 12px; line-height: 1.85; color: var(--ink-soft); letter-spacing: 1px; max-width: 700px; margin: 0 auto; }
+</style>
+</head>
+<body>
+
+<header class="site-nav">
+  <div class="nav-inner">
+    <a href="../index.html" class="brand">
+      <div class="brand-logo">绣</div>
+      <div class="brand-text"><div class="b-main">绣典云端</div><div class="b-sub">XIU DIAN · CLOUD</div></div>
+    </a>
+    <ul class="nav-menu">
+      <li><a href="../index.html" data-nav="index">首页</a></li>
+      <li><a href="preview.html" data-nav="preview">3D 预览</a></li>
+      <li><a href="culture.html" data-nav="culture">文化典藏</a></li>
+      <li><a href="custom.html" data-nav="custom">AI 定制</a></li>
+      <li><a href="shop.html" data-nav="shop">精品商城</a></li>
+      <li><a href="social.html" data-nav="social">同好社区</a></li>
+      <li><a href="about.html" data-nav="about">关于我们</a></li>
+    </ul>
+    <a href="preview.html" class="nav-cta">3D 体验 →</a>
+  </div>
+</header>
+
+<main class="page">
+  <div class="page-header">
+    <h1 class="page-title">关于我们</h1>
+    <p class="page-subtitle">ABOUT · 国创赛 · 非遗 · 青年创客</p>
+  </div>
+
+  <!-- 项目愿景 -->
+  <div class="vision-card">
+    <div class="v-label">项目愿景</div>
+    <h2 class="v-title">让两千年针线，在云端继续延绵</h2>
+    <p class="v-text">「绣典云端」诞生于一个朴素的愿望——我们希望以青年人的方式，用 Web3D、AIGC 等数字技术，把鲁绣这一国家级非物质文化遗产从历史档案里请到当代生活中。我们相信：真正的传承不是把文物锁进玻璃柜，而是让每一位年轻人都能用指尖触摸到那份针针线线的温度；真正的创新不是抹去传统，而是让两千年的匠人智慧在新时代继续生长。</p>
+  </div>
+
+  <!-- 团队 -->
+  <h2 class="section-title">核心团队</h2>
+  <p class="section-sub">TEAM · 两位青年创客 · 一份非遗情怀</p>
+  <div class="team-grid">
+    <div class="team-card">
+      <div class="team-avatar ta-1">陈</div>
+      <div class="team-info">
+        <div class="team-name">陈昱冰</div>
+        <div class="team-role">项目发起人 · 全栈开发</div>
+        <span class="team-school">人工智能学院 · 24 级</span>
+        <p class="team-desc">负责项目整体规划、技术架构与核心开发。专注于 Three.js 三维渲染、AIGC 内容生成与前端工程化。从立项到上线，主导了 3D 预览模块、AI 定制引擎、数据采集流水线等核心系统的设计与实现。</p>
+        <div class="team-skills">
+          <span>#Three.js</span><span>#AIGC</span><span>#React</span><span>#Node.js</span><span>#非遗数字化</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="team-card">
+      <div class="team-avatar ta-2">孙</div>
+      <div class="team-info">
+        <div class="team-name">孙博文</div>
+        <div class="team-role">视觉设计师 · 内容策划</div>
+        <span class="team-school">山东女子学院</span>
+        <p class="team-desc">负责品牌视觉、UI 设计与文化内容整理。从纹样数字化采集到时间线脚本撰写，将传统美学翻译为现代设计语言。深入走访潍坊、烟台、青州三大鲁绣工坊，记录传承人口述并形成原始素材库。</p>
+        <div class="team-skills">
+          <span>#视觉设计</span><span>#文化策划</span><span>#非遗调研</span><span>#品牌系统</span><span>#内容运营</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 致谢 -->
+  <h2 class="section-title">特别致谢</h2>
+  <p class="section-sub">SPECIAL THANKS · 感谢一路同行的所有人</p>
+  <div class="thanks-grid">
+    <div class="thanks-card"><div class="tc-icon">🏛</div><div class="tc-name">山东工艺美术学院</div><div class="tc-role">学术指导单位</div></div>
+    <div class="thanks-card"><div class="tc-icon">📚</div><div class="tc-name">非遗研究中心</div><div class="tc-role">文化内容审定</div></div>
+    <div class="thanks-card"><div class="tc-icon">🪡</div><div class="tc-name">济南鲁绣研究所</div><div class="tc-role">技法资料提供</div></div>
+    <div class="thanks-card"><div class="tc-icon">🏭</div><div class="tc-name">烟台手造工坊</div><div class="tc-role">实地调研支持</div></div>
+    <div class="thanks-card"><div class="tc-icon">👩‍🎨</div><div class="tc-name">潍坊匠人协会</div><div class="tc-role">大师作品授权</div></div>
+    <div class="thanks-card"><div class="tc-icon">🏆</div><div class="tc-name">全国大学生创新创业训练计划</div><div class="tc-role">项目立项支持</div></div>
+    <div class="thanks-card"><div class="tc-icon">💻</div><div class="tc-name">Three.js 开源社区</div><div class="tc-role">技术框架支持</div></div>
+    <div class="thanks-card"><div class="tc-icon">🌐</div><div class="tc-name">所有参与测试的绣友</div><div class="tc-role">用户反馈贡献</div></div>
+  </div>
+
+  <!-- 版权 -->
+  <div class="copyright-block">
+    <div class="cp-title">❖ 版权与声明 ❖</div>
+    <p>
+      本项目所有原创设计、源码、文案均受 CC BY-NC-SA 4.0 协议保护。鲁绣文化内容及大师作品图片由相关机构授权使用，仅用于公益性文化传播。商业使用请联系：xiudian@cloud.cn。
+      <br><br>
+      © 2024 绣典云端团队 · 国家级大学生创新创业训练项目 · 编号 S202410431045 · 鲁ICP 备 2024 0000 号
+    </p>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-col"><h4>关于绣典云端</h4><p>「绣典云端」由国创赛团队联合非遗传承人共同打造。</p></div>
+    <div class="footer-col"><h4>站内导航</h4><ul><li><a href="../index.html">首页</a></li><li><a href="preview.html">3D 预览</a></li><li><a href="custom.html">AI 定制</a></li></ul></div>
+    <div class="footer-col"><h4>合作机构</h4><ul><li>山东工艺美术学院</li><li>济南鲁绣研究所</li></ul></div>
+    <div class="footer-col"><h4>联系我们</h4><ul><li>📮 xiudian@cloud.cn</li><li>📞 0531-8888-8888</li></ul></div>
+  </div>
+  <div class="footer-bottom">© 2024 绣典云端 · 国创赛 S202410431045</div>
+</footer>
+
+<script src="../js/main.js"></script>
+</body>
+</html>

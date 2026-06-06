@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>精品商城 · 绣典云端</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700;800;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/main.css">
+<style>
+.shop-filter { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-bottom: 36px; }
+.filter-btn { padding: 10px 22px; border-radius: 999px; background: #fff; border: 1px solid rgba(45,36,25,0.15); color: var(--ink-light); font-size: 13px; letter-spacing: 1.5px; cursor: pointer; transition: all .25s; }
+.filter-btn:hover { border-color: var(--gold); color: var(--vermilion); }
+.filter-btn.active { background: linear-gradient(135deg, var(--vermilion), var(--vermilion-dark)); color: #fff; border-color: transparent; box-shadow: 0 6px 16px rgba(200,57,43,0.3); }
+
+.shop-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 22px; }
+.shop-card { background: #fff; border: 1px solid rgba(212,164,54,0.25); border-radius: 16px; overflow: hidden; cursor: pointer; transition: all .35s; position: relative; }
+.shop-card:hover { transform: translateY(-6px); box-shadow: 0 20px 40px rgba(45,36,25,0.15); border-color: var(--gold); }
+.shop-card .s-vis { aspect-ratio: 1; display: flex; align-items: center; justify-content: center; font-family: var(--font-serif); font-size: 64px; color: #fff; text-shadow: 0 4px 12px rgba(0,0,0,0.25); position: relative; overflow: hidden; }
+.shop-card .s-vis::after { content: ""; position: absolute; inset: 12px; border: 3px solid rgba(255,255,255,0.18); border-radius: 8px; }
+.shop-card .s-tag { position: absolute; top: 12px; left: 12px; padding: 4px 10px; border-radius: 4px; font-size: 11px; letter-spacing: 1px; color: #fff; background: linear-gradient(135deg, var(--vermilion), var(--vermilion-dark)); z-index: 2; box-shadow: 0 4px 10px rgba(200,57,43,0.3); }
+.shop-card .s-tag.gold-tag { background: linear-gradient(135deg, var(--gold), #B8860B); }
+.shop-card .s-tag.cool-tag { background: linear-gradient(135deg, #2A5298, #0A1838); }
+.shop-card .s-info { padding: 16px 18px 20px; }
+.shop-card .s-name { font-family: var(--font-serif); font-size: 18px; color: var(--ink); letter-spacing: 2px; margin-bottom: 6px; }
+.shop-card .s-cat { font-size: 11px; color: var(--ink-soft); letter-spacing: 1.5px; margin-bottom: 10px; }
+.shop-card .s-foot { display: flex; align-items: center; justify-content: space-between; margin-top: 10px; }
+.shop-card .s-price { font-family: var(--font-serif); font-size: 20px; color: var(--vermilion); font-weight: 700; }
+.shop-card .s-price small { font-size: 12px; color: var(--ink-soft); font-weight: 400; margin-left: 4px; }
+.shop-card .s-sales { font-size: 11px; color: var(--ink-soft); }
+
+.sv-1 { background: radial-gradient(circle at 50% 45%, #FFD700 0 28%, #C8392B 28% 60%, #2D2419 70%); }
+.sv-2 { background: radial-gradient(circle at 50% 45%, #FFB6C1 0 28%, #FF6B9D 28% 60%, #2D2419 70%); }
+.sv-3 { background: radial-gradient(circle at 50% 45%, #fff 0 22%, #DCDCDC 22% 55%, #2A5298 70%); }
+.sv-4 { background: radial-gradient(circle at 50% 45%, #FF6347 0 26%, #C8392B 26% 60%, #0E1E3A 70%); }
+.sv-5 { background: radial-gradient(circle at 50% 45%, #FFD700 0 25%, #B8860B 25% 55%, #5A3A22 70%); }
+.sv-6 { background: radial-gradient(circle at 50% 45%, #A8C8A8 0 25%, #2D6E5B 25% 60%, #1A4538 70%); }
+.sv-7 { background: radial-gradient(circle at 50% 45%, #fff 0 22%, #FFB6C1 22% 55%, #2D2419 70%); }
+.sv-8 { background: radial-gradient(circle at 50% 45%, #6B4FBB 0 30%, #3D2A8C 30% 60%, #1A0E2E 70%); }
+.sv-9 { background: radial-gradient(circle at 50% 45%, #FFD700 0 26%, #C8392B 26% 55%, #1A0E2E 70%); }
+
+/* 弹窗内部样式 */
+.detail-head { display: grid; grid-template-columns: 220px 1fr; gap: 24px; margin-bottom: 24px; }
+@media (max-width: 600px) { .detail-head { grid-template-columns: 1fr; } }
+.detail-vis { aspect-ratio: 1; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-family: var(--font-serif); font-size: 80px; color: #fff; text-shadow: 0 4px 12px rgba(0,0,0,0.3); }
+.detail-title { font-family: var(--font-serif); font-size: 28px; color: var(--ink); letter-spacing: 3px; margin-bottom: 8px; }
+.detail-cat { color: var(--ink-soft); font-size: 13px; margin-bottom: 14px; letter-spacing: 1px; }
+.detail-price { font-family: var(--font-serif); font-size: 32px; color: var(--vermilion); margin-bottom: 14px; }
+.detail-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 24px; margin-top: 16px; }
+.detail-grid .k { color: var(--ink-soft); font-size: 12px; letter-spacing: 1px; }
+.detail-grid .v { color: var(--ink); font-size: 14px; font-weight: 600; }
+.detail-desc { padding: 16px; background: var(--silk-paper); border-left: 3px solid var(--vermilion); border-radius: 6px; font-size: 13px; line-height: 1.85; color: var(--ink-light); margin: 20px 0; }
+.detail-actions { display: flex; gap: 12px; margin-top: 20px; }
+</style>
+</head>
+<body>
+
+<header class="site-nav">
+  <div class="nav-inner">
+    <a href="../index.html" class="brand">
+      <div class="brand-logo">绣</div>
+      <div class="brand-text"><div class="b-main">绣典云端</div><div class="b-sub">XIU DIAN · CLOUD</div></div>
+    </a>
+    <ul class="nav-menu">
+      <li><a href="../index.html" data-nav="index">首页</a></li>
+      <li><a href="preview.html" data-nav="preview">3D 预览</a></li>
+      <li><a href="culture.html" data-nav="culture">文化典藏</a></li>
+      <li><a href="custom.html" data-nav="custom">AI 定制</a></li>
+      <li><a href="shop.html" data-nav="shop">精品商城</a></li>
+      <li><a href="social.html" data-nav="social">同好社区</a></li>
+      <li><a href="about.html" data-nav="about">关于我们</a></li>
+    </ul>
+    <a href="custom.html" class="nav-cta">AI 定制 →</a>
+  </div>
+</header>
+
+<main class="page">
+  <div class="page-header">
+    <h1 class="page-title">精品商城</h1>
+    <p class="page-subtitle">SHOP · 匠人直供 · 大师签名 · 顺丰包邮</p>
+  </div>
+
+  <div class="shop-filter">
+    <button class="filter-btn active" data-cat="all">全部商品</button>
+    <button class="filter-btn" data-cat="hand">纯手工</button>
+    <button class="filter-btn" data-cat="ai">AI 辅助</button>
+    <button class="filter-btn" data-cat="cultural">文创衍生</button>
+    <button class="filter-btn" data-cat="limited">限量典藏</button>
+  </div>
+
+  <div class="shop-grid" id="shop-grid">
+    <div class="shop-card" data-cat="limited" data-product="dragon">
+      <div class="s-vis sv-1">龙凤<span class="s-tag">限量典藏</span></div>
+      <div class="s-info">
+        <div class="s-name">龙凤呈祥</div>
+        <div class="s-cat">大师手作 · 婚庆典藏</div>
+        <div class="s-foot"><div class="s-price">¥88,000<small>起</small></div><div class="s-sales">已预订 12 件</div></div>
+      </div>
+    </div>
+    <div class="shop-card" data-cat="hand" data-product="peony">
+      <div class="s-vis sv-2">牡<span class="s-tag">纯手工</span></div>
+      <div class="s-info">
+        <div class="s-name">牡丹富贵图</div>
+        <div class="s-cat">盘金绣 / 衣线绣 · 装裱挂屏</div>
+        <div class="s-foot"><div class="s-price">¥32,000</div><div class="s-sales">已售 38 件</div></div>
+      </div>
+    </div>
+    <div class="shop-card" data-cat="hand" data-product="crane">
+      <div class="s-vis sv-3">鹤<span class="s-tag">纯手工</span></div>
+      <div class="s-info">
+        <div class="s-name">松鹤延年</div>
+        <div class="s-cat">银线盘金 · 长辈寿礼</div>
+        <div class="s-foot"><div class="s-price">¥42,000</div><div class="s-sales">已售 25 件</div></div>
+      </div>
+    </div>
+    <div class="shop-card" data-cat="hand" data-product="fish">
+      <div class="s-vis sv-4">鲤<span class="s-tag">纯手工</span></div>
+      <div class="s-info">
+        <div class="s-name">九鲤化龙</div>
+        <div class="s-cat">雕平绣 / 锁绣 · 开运送礼</div>
+        <div class="s-foot"><div class="s-price">¥36,000</div><div class="s-sales">已售 19 件</div></div>
+      </div>
+    </div>
+    <div class="shop-card" data-cat="ai" data-product="fu">
+      <div class="s-vis sv-5">福<span class="s-tag gold-tag">AI 辅助</span></div>
+      <div class="s-info">
+        <div class="s-name">福字定制挂屏</div>
+        <div class="s-cat">AI 配色 + 匠人成绣</div>
+        <div class="s-foot"><div class="s-price">¥3,800<small>起</small></div><div class="s-sales">已售 286 件</div></div>
+      </div>
+    </div>
+    <div class="shop-card" data-cat="ai" data-product="bamboo">
+      <div class="s-vis sv-6">竹<span class="s-tag gold-tag">AI 辅助</span></div>
+      <div class="s-info">
+        <div class="s-name">墨竹书房屏</div>
+        <div class="s-cat">AI 纹样生成 · 文人雅趣</div>
+        <div class="s-foot"><div class="s-price">¥2,600</div><div class="s-sales">已售 124 件</div></div>
+      </div>
+    </div>
+    <div class="shop-card" data-cat="cultural" data-product="hairpin">
+      <div class="s-vis sv-7">钗<span class="s-tag cool-tag">文创衍生</span></div>
+      <div class="s-info">
+        <div class="s-name">绣样发钗</div>
+        <div class="s-cat">国风文创 · 日常佩饰</div>
+        <div class="s-foot"><div class="s-price">¥328</div><div class="s-sales">已售 1,892 件</div></div>
+      </div>
+    </div>
+    <div class="shop-card" data-cat="cultural" data-product="purse">
+      <div class="s-vis sv-8">囊<span class="s-tag cool-tag">文创衍生</span></div>
+      <div class="s-info">
+        <div class="s-name">绣花香囊</div>
+        <div class="s-cat">五月端午 · 古法配料</div>
+        <div class="s-foot"><div class="s-price">¥198<small>对</small></div><div class="s-sales">已售 3,406 件</div></div>
+      </div>
+    </div>
+    <div class="shop-card" data-cat="limited" data-product="butter">
+      <div class="s-vis sv-9">蝶<span class="s-tag">限量典藏</span></div>
+      <div class="s-info">
+        <div class="s-name">百蝶图 · 复刻版</div>
+        <div class="s-cat">大师监制 · 全球限量 88 套</div>
+        <div class="s-foot"><div class="s-price">¥28,000</div><div class="s-sales">已预订 47 套</div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-col"><h4>关于绣典云端</h4><p>「绣典云端」由国创赛团队联合非遗传承人共同打造。</p></div>
+    <div class="footer-col"><h4>站内导航</h4><ul><li><a href="../index.html">首页</a></li><li><a href="preview.html">3D 预览</a></li><li><a href="custom.html">AI 定制</a></li></ul></div>
+    <div class="footer-col"><h4>合作机构</h4><ul><li>山东工艺美术学院</li><li>济南鲁绣研究所</li></ul></div>
+    <div class="footer-col"><h4>联系我们</h4><ul><li>📮 xiudian@cloud.cn</li><li>📞 0531-8888-8888</li></ul></div>
+  </div>
+  <div class="footer-bottom">© 2024 绣典云端 · 国创赛 S202410431045</div>
+</footer>
+
+<script src="../js/main.js"></script>
+<script>
+// 筛选
+document.querySelectorAll('.filter-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const cat = btn.dataset.cat;
+    document.querySelectorAll('.shop-card').forEach(card => {
+      if (cat === 'all' || card.dataset.cat === cat) {
+        card.style.display = '';
+      } else {
+        card.style.display = 'none';
+      }
+    });
+  });
+});
+
+// 商品数据
+const PRODUCTS = {
+  dragon:  { name:'龙凤呈祥', cat:'限量典藏 · 婚庆专属', vis:'sv-1', icon:'龙凤', price:'¥88,000 起', size:'120×80cm', craft:'盘金绣 + 打籽绣', period:'约 800 工时（6 个月）', desc:'婚庆典藏珍品，大师签名版本，附传承人题款与权威鉴定证书。龙鳞以纯金线盘绕，凤羽以朱红丝线打籽，光影流转间尽显帝王气象。' },
+  peony:   { name:'牡丹富贵图', cat:'纯手工 · 装裱挂屏', vis:'sv-2', icon:'牡', price:'¥32,000', size:'80×80cm', craft:'盘金绣 + 衣线绣', period:'约 320 工时', desc:'牡丹国色，雍容华贵。以盘金绣勾勒花瓣边缘，衣线绣层层晕染花心，光影流转间尽显齐鲁审美的浑厚气韵。适合客厅、玄关悬挂。' },
+  crane:   { name:'松鹤延年', cat:'纯手工 · 长辈寿礼', vis:'sv-3', icon:'鹤', price:'¥42,000', size:'90×60cm', craft:'银线盘金 + 衣线绣', period:'约 420 工时', desc:'松鹤延年，气质清雅。鹤羽以银线盘金，松枝以衣线层层堆叠，整幅作品立体感强、寓意吉祥，是赠送长辈寿宴的上佳礼品。' },
+  fish:    { name:'九鲤化龙', cat:'纯手工 · 开运送礼', vis:'sv-4', icon:'鲤', price:'¥36,000', size:'80×70cm', craft:'雕平绣 + 锁绣', period:'约 360 工时', desc:'九鲤跃龙门，红鳞金尾。雕平绣造出水波质感，锁绣勾勒鱼鳞，朱红配色寄寓「鲤跃成龙」的吉祥寓意，适合书房、办公室。' },
+  fu:      { name:'福字定制挂屏', cat:'AI 辅助 · 个性定制', vis:'sv-5', icon:'福', price:'¥3,800 起', size:'60×60cm', craft:'盘金绣 + 打籽绣', period:'14 工作日', desc:'AI 智能配色 + 匠人手工成绣。可定制底料、配色、款识，每件作品附匠人手写卡片，性价比之选。' },
+  bamboo:  { name:'墨竹书房屏', cat:'AI 辅助 · 文人雅趣', vis:'sv-6', icon:'竹', price:'¥2,600', size:'50×80cm', craft:'AI 纹样 + 衣线绣', period:'10 工作日', desc:'AI 根据用户书房风格智能生成墨竹纹样，匠人精绣完成，竹影婆娑，雅韵悠长。' },
+  hairpin: { name:'绣样发钗', cat:'文创衍生 · 日常佩饰', vis:'sv-7', icon:'钗', price:'¥328', size:'12cm 长', craft:'微缩绣 + 金属包边', period:'3 工作日', desc:'将鲁绣纹样浓缩于发钗一隅，国风日常配饰，多色可选，每件附独立礼盒。' },
+  purse:   { name:'绣花香囊', cat:'文创衍生 · 端午佳节', vis:'sv-8', icon:'囊', price:'¥198 / 对', size:'8×10cm', craft:'缠枝绣 + 古法配料', period:'现货发出', desc:'传统五月端午配饰，内含古法配制的雄黄、艾草、薄荷、丁香等十二味中药，绣样吉祥，可挂车内或床头。' },
+  butter:  { name:'百蝶图 · 复刻版', cat:'限量典藏 · 大师监制', vis:'sv-9', icon:'蝶', price:'¥28,000', size:'80×60cm', craft:'衣线绣 + 打籽绣', period:'约 280 工时', desc:'按清末《百蝶图》原作 1:1 复刻，全球限量 88 套，每套编号并附大师签名版权证书与传承人手书绣品故事卡。' },
+};
+
+document.querySelectorAll('.shop-card').forEach(card => {
+  card.addEventListener('click', () => {
+    const key = card.dataset.product;
+    const p = PRODUCTS[key];
+    if (!p) return;
+    const visClass = p.vis;
+    const html = `
+      <div class="detail-head">
+        <div class="detail-vis ${visClass}">${p.icon}</div>
+        <div>
+          <div class="detail-title">${p.name}</div>
+          <div class="detail-cat">${p.cat}</div>
+          <div class="detail-price">${p.price}</div>
+          <div class="detail-grid">
+            <div><div class="k">尺寸</div><div class="v">${p.size}</div></div>
+            <div><div class="k">工艺</div><div class="v">${p.craft}</div></div>
+            <div><div class="k">工期</div><div class="v">${p.period}</div></div>
+            <div><div class="k">运费</div><div class="v">顺丰包邮</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="detail-desc">${p.desc}</div>
+      <div class="detail-actions">
+        <button class="btn btn-primary" data-toast="已加入定制订单！匠人将于 24 小时内联系您">立即定制 →</button>
+        <button class="btn btn-ghost" data-toast="已加入收藏夹">⭐ 加入收藏</button>
+      </div>
+    `;
+    window.xiuModal.open(html);
+  });
+});
+</script>
+</body>
+</html>

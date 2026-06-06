@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>同好社区 · 绣典云端</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700;800;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/main.css">
+<style>
+.share-bar { background: linear-gradient(135deg, #fff, var(--silk-paper)); border: 1px solid rgba(212,164,54,0.3); border-radius: 18px; padding: 36px; margin-bottom: 48px; text-align: center; box-shadow: 0 8px 24px rgba(45,36,25,0.06); }
+.share-bar .st { font-family: var(--font-serif); font-size: 24px; color: var(--ink); letter-spacing: 3px; margin-bottom: 10px; }
+.share-bar .ss { color: var(--ink-soft); font-size: 13px; letter-spacing: 1px; margin-bottom: 24px; }
+.share-icons { display: flex; justify-content: center; gap: 18px; flex-wrap: wrap; }
+.share-icon { width: 62px; height: 62px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 26px; color: #fff; cursor: pointer; transition: all .25s; box-shadow: 0 6px 18px rgba(0,0,0,0.15); }
+.share-icon:hover { transform: translateY(-4px) scale(1.05); }
+.si-wb { background: linear-gradient(135deg, #E6162D, #B61020); }
+.si-wx { background: linear-gradient(135deg, #7BBE5B, #4A8F32); }
+.si-xhs { background: linear-gradient(135deg, #FF2442, #C8392B); }
+.si-dy { background: linear-gradient(135deg, #1A1A1A, #00F2EA); }
+.share-name { margin-top: 8px; font-size: 12px; color: var(--ink-light); letter-spacing: 1px; }
+
+/* 评价瀑布流 */
+.feed-grid { columns: 3; column-gap: 22px; }
+@media (max-width: 900px) { .feed-grid { columns: 2; } }
+@media (max-width: 560px) { .feed-grid { columns: 1; } }
+.feed-card { break-inside: avoid; background: #fff; border: 1px solid rgba(212,164,54,0.25); border-radius: 14px; padding: 18px 20px; margin-bottom: 22px; transition: all .3s; box-shadow: 0 4px 14px rgba(45,36,25,0.05); }
+.feed-card:hover { transform: translateY(-4px); border-color: var(--gold); box-shadow: 0 14px 30px rgba(45,36,25,0.12); }
+.feed-head { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+.feed-avatar { width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0; box-shadow: 0 4px 10px rgba(0,0,0,0.12); }
+.fa-1 { background: linear-gradient(135deg, #FFD700, #FFA500); }
+.fa-2 { background: linear-gradient(135deg, #FF6B9D, #9C2A20); }
+.fa-3 { background: linear-gradient(135deg, #2D6E5B, #1A4538); }
+.fa-4 { background: linear-gradient(135deg, #6B4FBB, #3D2A8C); }
+.fa-5 { background: linear-gradient(135deg, #2A5298, #0A1838); }
+.fa-6 { background: linear-gradient(135deg, #C8392B, #9C2A20); }
+.fa-7 { background: linear-gradient(135deg, #B8860B, #6F4F2B); }
+.fa-8 { background: linear-gradient(135deg, #00C2D1, #2A5298); }
+.fa-9 { background: linear-gradient(135deg, #C76A4E, #8C3D26); }
+.fa-10 { background: linear-gradient(135deg, #A8C8A8, #2D6E5B); }
+.feed-info { flex: 1; }
+.feed-name { font-size: 14px; color: var(--ink); font-weight: 600; letter-spacing: 1px; }
+.feed-meta { font-size: 11px; color: var(--ink-soft); margin-top: 2px; }
+.feed-stars { color: var(--gold); font-size: 13px; letter-spacing: 1px; }
+.feed-text { font-size: 13px; line-height: 1.85; color: var(--ink-light); margin-bottom: 12px; }
+.feed-img { aspect-ratio: 4/3; border-radius: 8px; margin-top: 8px; display: flex; align-items: center; justify-content: center; font-family: var(--font-serif); font-size: 40px; color: #fff; text-shadow: 0 4px 12px rgba(0,0,0,0.3); }
+.fi-1 { background: radial-gradient(circle at 50% 45%, #FFD700 0 30%, #C8392B 30% 70%, #2D2419); }
+.fi-2 { background: radial-gradient(circle at 50% 45%, #FFB6C1 0 30%, #FF6B9D 30% 70%, #2D2419); }
+.fi-3 { background: radial-gradient(circle at 50% 45%, #fff 0 25%, #DCDCDC 25% 60%, #2A5298); }
+.fi-4 { background: radial-gradient(circle at 50% 45%, #FF6347 0 30%, #C8392B 30% 70%, #0E1E3A); }
+.fi-5 { background: radial-gradient(circle at 50% 45%, #A8C8A8 0 25%, #2D6E5B 25% 60%, #1A4538); }
+.fi-6 { background: radial-gradient(circle at 50% 45%, #FFD700 0 25%, #B8860B 25% 55%, #5A3A22); }
+
+.feed-foot { display: flex; gap: 16px; padding-top: 12px; border-top: 1px dashed rgba(45,36,25,0.08); margin-top: 12px; font-size: 12px; color: var(--ink-soft); }
+.feed-foot span { display: inline-flex; align-items: center; gap: 4px; cursor: pointer; transition: color .2s; }
+.feed-foot span:hover { color: var(--vermilion); }
+
+.fab { position: fixed; bottom: 36px; right: 36px; z-index: 200; padding: 16px 26px; border-radius: 999px; background: linear-gradient(135deg, var(--vermilion), var(--vermilion-dark)); color: #fff; font-size: 14px; font-weight: 600; letter-spacing: 2px; cursor: pointer; box-shadow: 0 12px 30px rgba(200,57,43,0.4); transition: all .25s; display: inline-flex; align-items: center; gap: 8px; border: none; }
+.fab:hover { transform: translateY(-3px); box-shadow: 0 16px 38px rgba(200,57,43,0.55); }
+.fab .ic { font-size: 18px; }
+</style>
+</head>
+<body>
+
+<header class="site-nav">
+  <div class="nav-inner">
+    <a href="../index.html" class="brand">
+      <div class="brand-logo">绣</div>
+      <div class="brand-text"><div class="b-main">绣典云端</div><div class="b-sub">XIU DIAN · CLOUD</div></div>
+    </a>
+    <ul class="nav-menu">
+      <li><a href="../index.html" data-nav="index">首页</a></li>
+      <li><a href="preview.html" data-nav="preview">3D 预览</a></li>
+      <li><a href="culture.html" data-nav="culture">文化典藏</a></li>
+      <li><a href="custom.html" data-nav="custom">AI 定制</a></li>
+      <li><a href="shop.html" data-nav="shop">精品商城</a></li>
+      <li><a href="social.html" data-nav="social">同好社区</a></li>
+      <li><a href="about.html" data-nav="about">关于我们</a></li>
+    </ul>
+    <a href="custom.html" class="nav-cta">AI 定制 →</a>
+  </div>
+</header>
+
+<main class="page">
+  <div class="page-header">
+    <h1 class="page-title">同好社区</h1>
+    <p class="page-subtitle">SOCIAL · 绣友相聚 · 作品同赏 · 一键多平台分享</p>
+  </div>
+
+  <!-- 分享条 -->
+  <div class="share-bar">
+    <div class="st">分享你的鲁绣作品</div>
+    <div class="ss">支持一键同步到四大主流社交平台</div>
+    <div class="share-icons">
+      <div>
+        <div class="share-icon si-wb" data-toast="正在跳转到微博分享…">微</div>
+        <div class="share-name">微博</div>
+      </div>
+      <div>
+        <div class="share-icon si-wx" data-toast="请使用手机微信扫码分享">信</div>
+        <div class="share-name">微信</div>
+      </div>
+      <div>
+        <div class="share-icon si-xhs" data-toast="正在跳转到小红书…">薯</div>
+        <div class="share-name">小红书</div>
+      </div>
+      <div>
+        <div class="share-icon si-dy" data-toast="正在跳转到抖音…">D</div>
+        <div class="share-name">抖音</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 评价瀑布流 -->
+  <h2 class="section-title">绣友作品瀑布流</h2>
+  <p class="section-sub">FEED · 真实匠人 · 真实绣友</p>
+
+  <div class="feed-grid">
+    <div class="feed-card">
+      <div class="feed-head">
+        <div class="feed-avatar fa-1">🌸</div>
+        <div class="feed-info"><div class="feed-name">绣娘小竹</div><div class="feed-meta">济南 · 2 小时前</div></div>
+      </div>
+      <div class="feed-stars">⭐⭐⭐⭐⭐</div>
+      <p class="feed-text">第一次尝试定制服务，从选底料到收货只用了 14 天，朱红配金线的福字挂在新家正中堂，亲戚来串门都连连称赞。绣典云端 yyds！</p>
+      <div class="feed-img fi-1">福</div>
+      <div class="feed-foot"><span>♥ 1.2k</span><span>💬 88</span><span>↗ 分享</span></div>
+    </div>
+
+    <div class="feed-card">
+      <div class="feed-head">
+        <div class="feed-avatar fa-2">👩</div>
+        <div class="feed-info"><div class="feed-name">花想容</div><div class="feed-meta">青岛 · 5 小时前</div></div>
+      </div>
+      <div class="feed-stars">⭐⭐⭐⭐⭐</div>
+      <p class="feed-text">在 3D 预览页旋转看《百蝶图》的细节真是震撼，每只蝴蝶的翅膀纹理都清清楚楚，仿佛能看到匠人下针的轨迹。期待下次去济南实地探访。</p>
+      <div class="feed-img fi-2">蝶</div>
+      <div class="feed-foot"><span>♥ 856</span><span>💬 42</span><span>↗ 分享</span></div>
+    </div>
+
+    <div class="feed-card">
+      <div class="feed-head">
+        <div class="feed-avatar fa-3">🎨</div>
+        <div class="feed-info"><div class="feed-name">墨竹斋主</div><div class="feed-meta">北京 · 7 小时前</div></div>
+      </div>
+      <div class="feed-stars">⭐⭐⭐⭐⭐</div>
+      <p class="feed-text">作为非遗研究者，我对鲁绣的技法整理深感震撼。"七大针法" 那块的图谱整理得非常专业，文化典藏页对每一种针法都给出了清晰图示，强烈推荐高校师生收藏。</p>
+      <div class="feed-foot"><span>♥ 2.4k</span><span>💬 156</span><span>↗ 分享</span></div>
+    </div>
+
+    <div class="feed-card">
+      <div class="feed-head">
+        <div class="feed-avatar fa-4">💜</div>
+        <div class="feed-info"><div class="feed-name">紫月</div><div class="feed-meta">上海 · 昨天</div></div>
+      </div>
+      <div class="feed-stars">⭐⭐⭐⭐</div>
+      <p class="feed-text">给妈妈过六十大寿订的松鹤图，匠人姐姐还特意发来工艺过程视频。妈妈拆开盒子的那一刻直接红了眼眶。文化的力量是真的，谢谢绣典云端。</p>
+      <div class="feed-img fi-3">鹤</div>
+      <div class="feed-foot"><span>♥ 4.1k</span><span>💬 287</span><span>↗ 分享</span></div>
+    </div>
+
+    <div class="feed-card">
+      <div class="feed-head">
+        <div class="feed-avatar fa-5">🐉</div>
+        <div class="feed-info"><div class="feed-name">长安客</div><div class="feed-meta">西安 · 昨天</div></div>
+      </div>
+      <div class="feed-stars">⭐⭐⭐⭐⭐</div>
+      <p class="feed-text">为了今年金秋的婚礼，从年初就开始预订《龙凤呈祥》。匠人讲解每一阶段进度，到货之日开箱即跪，金线盘绕的龙鳞每一片都熠熠生辉，传家典藏！</p>
+      <div class="feed-foot"><span>♥ 6.8k</span><span>💬 421</span><span>↗ 分享</span></div>
+    </div>
+
+    <div class="feed-card">
+      <div class="feed-head">
+        <div class="feed-avatar fa-6">🐟</div>
+        <div class="feed-info"><div class="feed-name">江南鲤</div><div class="feed-meta">苏州 · 2 天前</div></div>
+      </div>
+      <div class="feed-stars">⭐⭐⭐⭐⭐</div>
+      <p class="feed-text">虽然我做苏绣的，但鲁绣的雄浑大气真的太让人着迷了。《九鲤图》的色彩冲击力是苏绣给不了的，正好买回去研究学习。</p>
+      <div class="feed-img fi-4">鲤</div>
+      <div class="feed-foot"><span>♥ 1.7k</span><span>💬 112</span><span>↗ 分享</span></div>
+    </div>
+
+    <div class="feed-card">
+      <div class="feed-head">
+        <div class="feed-avatar fa-7">📿</div>
+        <div class="feed-info"><div class="feed-name">古玩老张</div><div class="feed-meta">济南 · 2 天前</div></div>
+      </div>
+      <div class="feed-stars">⭐⭐⭐⭐⭐</div>
+      <p class="feed-text">作为齐鲁本地人，从小耳濡目染但从未深入了解鲁绣文化。这个网站把两千年历史脉络梳理得井井有条，时间线那一块尤其惊艳，是青少年文化教育的好素材。</p>
+      <div class="feed-foot"><span>♥ 938</span><span>💬 67</span><span>↗ 分享</span></div>
+    </div>
+
+    <div class="feed-card">
+      <div class="feed-head">
+        <div class="feed-avatar fa-8">🎓</div>
+        <div class="feed-info"><div class="feed-name">设计研究生</div><div class="feed-meta">杭州 · 3 天前</div></div>
+      </div>
+      <div class="feed-stars">⭐⭐⭐⭐⭐</div>
+      <p class="feed-text">交互设计上把 Three.js 用得这么有韵味的项目不多见，把传统美学和科技感融合得恰到好处，毕业论文素材 +1。期待更多非遗项目数字化！</p>
+      <div class="feed-img fi-5">竹</div>
+      <div class="feed-foot"><span>♥ 3.2k</span><span>💬 198</span><span>↗ 分享</span></div>
+    </div>
+
+    <div class="feed-card">
+      <div class="feed-head">
+        <div class="feed-avatar fa-9">🌹</div>
+        <div class="feed-info"><div class="feed-name">花朝</div><div class="feed-meta">成都 · 4 天前</div></div>
+      </div>
+      <div class="feed-stars">⭐⭐⭐⭐⭐</div>
+      <p class="feed-text">AI 定制太好玩了！选了天然亚麻+柳青色+缠枝牡丹，预览效果直接惊艳到，没想到鲁绣还能这么清雅。已下单等成品！</p>
+      <div class="feed-foot"><span>♥ 1.5k</span><span>💬 89</span><span>↗ 分享</span></div>
+    </div>
+
+    <div class="feed-card">
+      <div class="feed-head">
+        <div class="feed-avatar fa-10">🌱</div>
+        <div class="feed-info"><div class="feed-name">小匠人阿楠</div><div class="feed-meta">潍坊 · 5 天前</div></div>
+      </div>
+      <div class="feed-stars">⭐⭐⭐⭐⭐</div>
+      <p class="feed-text">作为乡村合作社的年轻匠人，绣典云端给我们这些小作坊提供了直接面对消费者的渠道，今年订单翻了三倍，姐妹们都说要感谢这个平台！</p>
+      <div class="feed-img fi-6">福</div>
+      <div class="feed-foot"><span>♥ 5.9k</span><span>💬 312</span><span>↗ 分享</span></div>
+    </div>
+  </div>
+</main>
+
+<button class="fab" data-toast="✏️ 已打开发布编辑器！请上传你的作品图和描述">
+  <span class="ic">✏️</span>发布作品
+</button>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-col"><h4>关于绣典云端</h4><p>「绣典云端」由国创赛团队联合非遗传承人共同打造。</p></div>
+    <div class="footer-col"><h4>站内导航</h4><ul><li><a href="../index.html">首页</a></li><li><a href="preview.html">3D 预览</a></li><li><a href="custom.html">AI 定制</a></li></ul></div>
+    <div class="footer-col"><h4>合作机构</h4><ul><li>山东工艺美术学院</li><li>济南鲁绣研究所</li></ul></div>
+    <div class="footer-col"><h4>联系我们</h4><ul><li>📮 xiudian@cloud.cn</li><li>📞 0531-8888-8888</li></ul></div>
+  </div>
+  <div class="footer-bottom">© 2024 绣典云端 · 国创赛 S202410431045</div>
+</footer>
+
+<script src="../js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 定制 · 绣典云端</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700;800;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/main.css">
+<style>
+.custom-layout { display: grid; grid-template-columns: 320px 1fr 320px; gap: 22px; margin-top: 24px; min-height: 70vh; }
+@media (max-width: 1100px) { .custom-layout { grid-template-columns: 1fr; } }
+.custom-panel { background: linear-gradient(160deg, #fff, var(--silk-paper)); border: 1px solid rgba(212,164,54,0.3); border-radius: 16px; padding: 24px 22px; box-shadow: 0 6px 20px rgba(45,36,25,0.06); height: fit-content; }
+.cp-title { font-family: var(--font-serif); font-size: 18px; color: var(--ink); letter-spacing: 2px; margin-bottom: 8px; padding-bottom: 12px; border-bottom: 1px solid rgba(212,164,54,0.3); display: flex; align-items: center; justify-content: space-between; }
+.cp-title .step { font-size: 11px; padding: 2px 10px; background: linear-gradient(135deg, var(--vermilion), var(--gold)); color: #fff; border-radius: 999px; letter-spacing: 1px; font-family: var(--font-sans); font-weight: 400; }
+.cp-sub { font-size: 12px; color: var(--ink-soft); letter-spacing: 1px; margin: 6px 0 18px; }
+
+/* 底料列表 */
+.fabric-list { display: grid; gap: 10px; }
+.fabric-item { display: flex; align-items: center; gap: 12px; padding: 12px; border: 1px solid rgba(212,164,54,0.25); border-radius: 10px; cursor: pointer; transition: all .2s; background: rgba(255,255,255,0.5); }
+.fabric-item:hover { border-color: var(--gold); transform: translateX(4px); }
+.fabric-item.active { border-color: var(--vermilion); background: rgba(200,57,43,0.08); box-shadow: 0 4px 12px rgba(200,57,43,0.15); }
+.fabric-item .fab-vis { width: 40px; height: 40px; border-radius: 8px; flex-shrink: 0; }
+.fab-silk    { background: repeating-linear-gradient(45deg, #FBF6E9, #FBF6E9 3px, #E6D7B2 3px, #E6D7B2 6px); }
+.fab-satin   { background: linear-gradient(135deg, #FFD700, #B8860B); }
+.fab-cotton  { background: repeating-linear-gradient(0deg, #fff, #fff 2px, #DCDCDC 2px, #DCDCDC 4px); }
+.fab-linen   { background: repeating-linear-gradient(45deg, #D4C29A, #D4C29A 4px, #8B7656 4px, #8B7656 5px); }
+.fabric-item .fab-info { flex: 1; }
+.fabric-item .fab-name { font-size: 14px; color: var(--ink); font-weight: 600; letter-spacing: 1px; }
+.fabric-item .fab-desc { font-size: 11px; color: var(--ink-soft); margin-top: 2px; }
+.fabric-item .fab-price { font-size: 12px; color: var(--vermilion); font-weight: 700; }
+
+/* 配色 */
+.color-palette { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; margin-top: 10px; }
+.color-dot { aspect-ratio: 1; border-radius: 50%; cursor: pointer; border: 3px solid transparent; transition: all .2s; box-shadow: 0 3px 8px rgba(0,0,0,0.12); }
+.color-dot:hover { transform: scale(1.12); }
+.color-dot.active { border-color: var(--ink); transform: scale(1.1); box-shadow: 0 0 0 3px rgba(212,164,54,0.4), 0 6px 14px rgba(0,0,0,0.2); }
+
+/* 纹样 */
+.pattern-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 8px; }
+.pattern-item { aspect-ratio: 1; border-radius: 10px; cursor: pointer; border: 2px solid rgba(212,164,54,0.25); display: flex; align-items: center; justify-content: center; font-family: var(--font-serif); font-size: 28px; color: var(--ink); background: linear-gradient(135deg, #fff, var(--silk-paper)); transition: all .25s; position: relative; }
+.pattern-item:hover { transform: translateY(-3px); border-color: var(--gold); }
+.pattern-item.active { border-color: var(--vermilion); background: linear-gradient(135deg, rgba(200,57,43,0.1), rgba(212,164,54,0.1)); color: var(--vermilion); box-shadow: 0 6px 16px rgba(200,57,43,0.2); }
+.pattern-item .pname { position: absolute; bottom: 4px; left: 0; right: 0; font-family: var(--font-sans); font-size: 10px; color: var(--ink-soft); letter-spacing: 1px; }
+
+/* 中央预览 */
+.preview-stage-c { background: linear-gradient(135deg, #FBF6E9, #E6D7B2); border-radius: 18px; padding: 36px; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 600px; box-shadow: 0 8px 28px rgba(45,36,25,0.1); position: relative; overflow: hidden; }
+.preview-stage-c::before { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse at 30% 20%, rgba(212,164,54,0.2), transparent 50%); }
+.preview-hoop { width: 360px; height: 360px; border-radius: 50%; background: radial-gradient(circle at 30% 30%, #fff, var(--silk-paper) 60%, var(--silk-bg-2)); box-shadow: 0 0 0 18px #6F4F2B, 0 0 0 20px #3A2517, 0 30px 70px rgba(0,0,0,0.3), inset 0 0 50px rgba(212,164,54,0.2); display: flex; align-items: center; justify-content: center; position: relative; transition: all .5s; }
+.preview-hoop .ph-pattern { font-family: var(--font-serif); font-size: 180px; font-weight: 900; letter-spacing: -4px; transition: all .5s; text-shadow: 0 8px 18px rgba(0,0,0,0.15); }
+.preview-stage-c .ps-info { margin-top: 30px; text-align: center; z-index: 1; }
+.preview-stage-c .ps-name { font-family: var(--font-serif); font-size: 24px; color: var(--ink); letter-spacing: 4px; }
+.preview-stage-c .ps-meta { margin-top: 8px; font-size: 13px; color: var(--ink-light); letter-spacing: 1px; }
+.preview-stage-c .ps-actions { margin-top: 22px; display: flex; gap: 12px; justify-content: center; }
+
+/* AI 推荐 */
+.ai-list { display: grid; gap: 10px; }
+.ai-item { padding: 14px; background: linear-gradient(135deg, rgba(0,229,255,0.06), rgba(212,164,54,0.06)); border: 1px solid rgba(212,164,54,0.25); border-radius: 12px; position: relative; transition: all .25s; cursor: pointer; }
+.ai-item:hover { border-color: var(--gold); transform: translateY(-2px); }
+.ai-item .ai-tag { display: inline-block; padding: 2px 8px; background: linear-gradient(135deg, #00C2D1, #3A6B2E); color: #fff; font-size: 10px; letter-spacing: 1px; border-radius: 999px; margin-bottom: 8px; }
+.ai-item .ai-title { font-size: 13px; color: var(--ink); font-weight: 600; margin-bottom: 4px; letter-spacing: 1px; }
+.ai-item .ai-desc { font-size: 11px; color: var(--ink-soft); line-height: 1.7; }
+.ai-loading { display: flex; align-items: center; gap: 10px; padding: 12px; background: linear-gradient(90deg, transparent, rgba(212,164,54,0.15), transparent); border-radius: 10px; font-size: 12px; color: var(--ink-light); margin-top: 12px; }
+.ai-loading .dots { display: flex; gap: 4px; }
+.ai-loading .dots span { width: 6px; height: 6px; border-radius: 50%; background: var(--vermilion); animation: aip 1.4s infinite ease-in-out; }
+.ai-loading .dots span:nth-child(2) { animation-delay: .2s; }
+.ai-loading .dots span:nth-child(3) { animation-delay: .4s; }
+@keyframes aip { 0%,80%,100% { transform: scale(0.6); opacity: 0.4; } 40% { transform: scale(1); opacity: 1; } }
+
+.summary-bar { margin-top: 20px; padding: 16px 20px; background: linear-gradient(135deg, var(--ink), var(--ink-light)); color: var(--silk-bg); border-radius: 12px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+.summary-bar .sum-text { font-size: 13px; letter-spacing: 1px; }
+.summary-bar .sum-text strong { color: var(--gold); font-size: 18px; margin: 0 4px; font-family: var(--font-serif); }
+</style>
+</head>
+<body>
+
+<header class="site-nav">
+  <div class="nav-inner">
+    <a href="../index.html" class="brand">
+      <div class="brand-logo">绣</div>
+      <div class="brand-text"><div class="b-main">绣典云端</div><div class="b-sub">XIU DIAN · CLOUD</div></div>
+    </a>
+    <ul class="nav-menu">
+      <li><a href="../index.html" data-nav="index">首页</a></li>
+      <li><a href="preview.html" data-nav="preview">3D 预览</a></li>
+      <li><a href="culture.html" data-nav="culture">文化典藏</a></li>
+      <li><a href="custom.html" data-nav="custom">AI 定制</a></li>
+      <li><a href="shop.html" data-nav="shop">精品商城</a></li>
+      <li><a href="social.html" data-nav="social">同好社区</a></li>
+      <li><a href="about.html" data-nav="about">关于我们</a></li>
+    </ul>
+    <a href="shop.html" class="nav-cta">直购精品 →</a>
+  </div>
+</header>
+
+<main class="page">
+  <div class="page-header">
+    <h1 class="page-title">AI 智能定制</h1>
+    <p class="page-subtitle">CUSTOM · 选底料 · 配色 · 纹样，三步生成专属绣品</p>
+  </div>
+
+  <div class="custom-layout">
+    <!-- 左侧 -->
+    <aside class="custom-panel">
+      <div class="cp-title">底料选择 <span class="step">STEP 1</span></div>
+      <p class="cp-sub">不同底料决定绣品的光泽与档次</p>
+      <div class="fabric-list" id="fabric-list">
+        <div class="fabric-item active" data-fabric="silk" data-fab-name="桑蚕真丝">
+          <div class="fab-vis fab-silk"></div>
+          <div class="fab-info"><div class="fab-name">桑蚕真丝</div><div class="fab-desc">柔顺细腻 · 经典首选</div></div>
+          <div class="fab-price">+¥0</div>
+        </div>
+        <div class="fabric-item" data-fabric="satin" data-fab-name="加金织锦">
+          <div class="fab-vis fab-satin"></div>
+          <div class="fab-info"><div class="fab-name">加金织锦</div><div class="fab-desc">华贵典藏 · 婚庆专属</div></div>
+          <div class="fab-price">+¥600</div>
+        </div>
+        <div class="fabric-item" data-fabric="cotton" data-fab-name="精梳棉布">
+          <div class="fab-vis fab-cotton"></div>
+          <div class="fab-info"><div class="fab-name">精梳棉布</div><div class="fab-desc">日常实用 · 性价比高</div></div>
+          <div class="fab-price">-¥200</div>
+        </div>
+        <div class="fabric-item" data-fabric="linen" data-fab-name="天然亚麻">
+          <div class="fab-vis fab-linen"></div>
+          <div class="fab-info"><div class="fab-name">天然亚麻</div><div class="fab-desc">质朴自然 · 文人雅趣</div></div>
+          <div class="fab-price">+¥120</div>
+        </div>
+      </div>
+
+      <div class="cp-title" style="margin-top: 28px;">主题配色 <span class="step">STEP 2</span></div>
+      <p class="cp-sub">12 色精选，传统与摩登并蓄</p>
+      <div class="color-palette" id="color-palette">
+        <div class="color-dot active" style="background:#C8392B" data-color="#C8392B" data-cname="朱红"></div>
+        <div class="color-dot" style="background:#D4A436" data-color="#D4A436" data-cname="金黄"></div>
+        <div class="color-dot" style="background:#2D6E5B" data-color="#2D6E5B" data-cname="松绿"></div>
+        <div class="color-dot" style="background:#2A5298" data-color="#2A5298" data-cname="青黛"></div>
+        <div class="color-dot" style="background:#6B4FBB" data-color="#6B4FBB" data-cname="紫绛"></div>
+        <div class="color-dot" style="background:#2D2419" data-color="#2D2419" data-cname="墨黑"></div>
+        <div class="color-dot" style="background:#FF6B9D" data-color="#FF6B9D" data-cname="桃粉"></div>
+        <div class="color-dot" style="background:#9C2A20" data-color="#9C2A20" data-cname="绛红"></div>
+        <div class="color-dot" style="background:#B8860B" data-color="#B8860B" data-cname="赤金"></div>
+        <div class="color-dot" style="background:#5A3A22" data-color="#5A3A22" data-cname="栗褐"></div>
+        <div class="color-dot" style="background:#A8C8A8" data-color="#A8C8A8" data-cname="柳青"></div>
+        <div class="color-dot" style="background:#FBF6E9" data-color="#8B7656" data-cname="素白"></div>
+      </div>
+    </aside>
+
+    <!-- 中央预览 -->
+    <section class="preview-stage-c">
+      <div class="preview-hoop">
+        <span class="ph-pattern" id="ph-pattern" style="color:#C8392B;">福</span>
+      </div>
+      <div class="ps-info">
+        <div class="ps-name" id="ps-name">福字 · 桑蚕真丝 · 朱红</div>
+        <div class="ps-meta" id="ps-meta">预计工期 14 天 · 推荐针法：盘金绣 + 打籽绣</div>
+        <div class="ps-actions">
+          <button class="btn btn-primary" data-toast="已加入定制订单！工匠将于 24 小时内联系您">确认定制 →</button>
+          <button class="btn btn-ghost" data-toast="已重置所有选项">↻ 重置</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 右侧 AI 推荐 -->
+    <aside class="custom-panel">
+      <div class="cp-title">纹样选择 <span class="step">STEP 3</span></div>
+      <p class="cp-sub">6 大经典纹样可选</p>
+      <div class="pattern-list" id="pattern-list">
+        <div class="pattern-item active" data-pattern="福" data-pname="福字纹">福<div class="pname">福字纹</div></div>
+        <div class="pattern-item" data-pattern="囍" data-pname="双囍纹">囍<div class="pname">双囍纹</div></div>
+        <div class="pattern-item" data-pattern="寿" data-pname="寿字纹">寿<div class="pname">寿字纹</div></div>
+        <div class="pattern-item" data-pattern="❀" data-pname="缠枝牡丹">❀<div class="pname">缠枝牡丹</div></div>
+        <div class="pattern-item" data-pattern="✿" data-pname="百蝶穿花">✿<div class="pname">百蝶穿花</div></div>
+        <div class="pattern-item" data-pattern="✦" data-pname="龙凤呈祥">✦<div class="pname">龙凤呈祥</div></div>
+      </div>
+
+      <div class="cp-title" style="margin-top: 28px;">AI 智能推荐 <span class="step">AI</span></div>
+      <p class="cp-sub">基于你的选择实时生成</p>
+      <div class="ai-list" id="ai-list">
+        <div class="ai-item">
+          <span class="ai-tag">配色建议</span>
+          <div class="ai-title">朱红 + 金黄 = 婚庆典藏</div>
+          <div class="ai-desc">该组合饱和度高、对比强烈，最适合婚庆、节庆场景使用。</div>
+        </div>
+        <div class="ai-item">
+          <span class="ai-tag">针法建议</span>
+          <div class="ai-title">福字推荐：盘金绣边 + 打籽填底</div>
+          <div class="ai-desc">盘金勾勒福字轮廓，打籽点缀立体感，可呈现「字字立、笔笔金」之效。</div>
+        </div>
+        <div class="ai-item">
+          <span class="ai-tag">尺寸建议</span>
+          <div class="ai-title">推荐 60×60cm 装裱挂屏</div>
+          <div class="ai-desc">符合家居中堂悬挂尺寸，比例庄重，正面观感最佳。</div>
+        </div>
+        <div class="ai-item">
+          <span class="ai-tag">用途建议</span>
+          <div class="ai-title">最适合：乔迁、婚礼、长辈寿宴</div>
+          <div class="ai-desc">作为礼品赠送时，建议附赠传承人手写款识与证书。</div>
+        </div>
+        <div class="ai-item">
+          <span class="ai-tag">价格预估</span>
+          <div class="ai-title">¥3,800 — ¥5,200</div>
+          <div class="ai-desc">含底料、工艺、装裱、运输，七日内退换。</div>
+        </div>
+        <div class="ai-loading">
+          <div class="dots"><span></span><span></span><span></span></div>
+          <span>AI 正在为你持续匹配更多方案…</span>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <div class="summary-bar">
+    <div class="sum-text">
+      当前方案：<strong id="sum-fabric">桑蚕真丝</strong> · <strong id="sum-pattern">福字纹</strong> · <strong id="sum-color">朱红</strong> · 预估 <strong id="sum-price">¥3,800</strong>
+    </div>
+    <button class="btn btn-primary" data-toast="已生成定制方案 PDF！请到「我的订单」查看">📄 导出方案 PDF</button>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-col"><h4>关于绣典云端</h4><p>「绣典云端」由国创赛团队联合非遗传承人共同打造。</p></div>
+    <div class="footer-col"><h4>站内导航</h4><ul><li><a href="../index.html">首页</a></li><li><a href="preview.html">3D 预览</a></li><li><a href="culture.html">文化典藏</a></li></ul></div>
+    <div class="footer-col"><h4>合作机构</h4><ul><li>山东工艺美术学院</li><li>济南鲁绣研究所</li></ul></div>
+    <div class="footer-col"><h4>联系我们</h4><ul><li>📮 xiudian@cloud.cn</li><li>📞 0531-8888-8888</li></ul></div>
+  </div>
+  <div class="footer-bottom">© 2024 绣典云端 · 国创赛 S202410431045</div>
+</footer>
+
+<script src="../js/main.js"></script>
+<script>
+(function () {
+  const state = { fabric: 'silk', fabName: '桑蚕真丝', fabPrice: 0, color: '#C8392B', cname: '朱红', pattern: '福', pname: '福字纹' };
+  const basePrice = 3800;
+  const fabPriceMap = { silk: 0, satin: 600, cotton: -200, linen: 120 };
+
+  function update() {
+    document.getElementById('ph-pattern').textContent = state.pattern;
+    document.getElementById('ph-pattern').style.color = state.color;
+    document.getElementById('ps-name').textContent = state.pname + ' · ' + state.fabName + ' · ' + state.cname;
+    document.getElementById('sum-fabric').textContent = state.fabName;
+    document.getElementById('sum-pattern').textContent = state.pname;
+    document.getElementById('sum-color').textContent = state.cname;
+    document.getElementById('sum-price').textContent = '¥' + (basePrice + fabPriceMap[state.fabric]).toLocaleString();
+  }
+
+  document.querySelectorAll('.fabric-item').forEach(el => {
+    el.addEventListener('click', () => {
+      document.querySelectorAll('.fabric-item').forEach(b => b.classList.remove('active'));
+      el.classList.add('active');
+      state.fabric = el.dataset.fabric;
+      state.fabName = el.dataset.fabName;
+      update();
+    });
+  });
+  document.querySelectorAll('.color-dot').forEach(el => {
+    el.addEventListener('click', () => {
+      document.querySelectorAll('.color-dot').forEach(b => b.classList.remove('active'));
+      el.classList.add('active');
+      state.color = el.dataset.color;
+      state.cname = el.dataset.cname;
+      update();
+    });
+  });
+  document.querySelectorAll('.pattern-item').forEach(el => {
+    el.addEventListener('click', () => {
+      document.querySelectorAll('.pattern-item').forEach(b => b.classList.remove('active'));
+      el.classList.add('active');
+      state.pattern = el.dataset.pattern;
+      state.pname = el.dataset.pname;
+      update();
+    });
+  });
+
+  update();
+})();
+</script>
+</body>
+</html>

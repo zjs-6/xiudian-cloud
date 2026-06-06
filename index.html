@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>绣典云端 · 鲁绣文化数字展示平台</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700;800;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/main.css">
+<style>
+/* 项目背景区 */
+.bg-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
+.bg-card { padding: 28px 24px; }
+.bg-card .label { display:inline-block; padding:3px 10px; font-size:11px; letter-spacing:2px; background:linear-gradient(135deg,var(--vermilion),var(--gold)); color:#fff; border-radius:999px; margin-bottom:14px; }
+.bg-card h3 { font-family:var(--font-serif); font-size:18px; color:var(--ink); margin-bottom:10px; letter-spacing:2px; }
+.bg-card p { font-size:13px; line-height:1.85; color:var(--ink-light); }
+/* 数据卡片 */
+.stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; }
+.stat-card { padding: 32px 20px; text-align:center; background: linear-gradient(160deg, var(--silk-paper), var(--silk-bg-2)); border:1px solid rgba(212,164,54,0.3); border-radius:16px; position:relative; overflow:hidden; }
+.stat-card::after { content:""; position:absolute; top:-30px; right:-30px; width:90px; height:90px; border-radius:50%; background: radial-gradient(circle, rgba(200,57,43,0.15), transparent 70%); }
+.stat-num { font-family:var(--font-serif); font-size:46px; font-weight:800; background:linear-gradient(135deg,var(--vermilion),var(--gold)); -webkit-background-clip:text; background-clip:text; color:transparent; letter-spacing:2px; line-height:1; }
+.stat-unit { font-size:18px; color:var(--ink-light); margin-left:4px; }
+.stat-label { margin-top:10px; font-size:13px; color:var(--ink-soft); letter-spacing:2px; }
+/* 区块通用 */
+.section { max-width: var(--max-w); margin: 80px auto 0; padding: 0 32px; position:relative; z-index:1; }
+@media (max-width: 900px) { .section { margin-top:48px; padding: 0 16px; } }
+</style>
+</head>
+<body>
+
+<!-- 顶部导航 -->
+<header class="site-nav">
+  <div class="nav-inner">
+    <a href="index.html" class="brand">
+      <div class="brand-logo">绣</div>
+      <div class="brand-text">
+        <div class="b-main">绣典云端</div>
+        <div class="b-sub">XIU DIAN · CLOUD</div>
+      </div>
+    </a>
+    <ul class="nav-menu">
+      <li><a href="index.html" data-nav="index">首页</a></li>
+      <li><a href="pages/preview.html" data-nav="preview">3D 预览</a></li>
+      <li><a href="pages/culture.html" data-nav="culture">文化典藏</a></li>
+      <li><a href="pages/custom.html" data-nav="custom">AI 定制</a></li>
+      <li><a href="pages/shop.html" data-nav="shop">精品商城</a></li>
+      <li><a href="pages/social.html" data-nav="social">同好社区</a></li>
+      <li><a href="pages/about.html" data-nav="about">关于我们</a></li>
+    </ul>
+    <a href="pages/preview.html" class="nav-cta">立即体验 →</a>
+  </div>
+</header>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="hero-inner">
+    <div>
+      <h1 class="hero-title">
+        <span class="accent">绣典</span>云端<br>
+        鲁绣 · 数字典藏
+      </h1>
+      <p class="hero-sub">
+        融合 Three.js 三维渲染与 AIGC 智能生成，重塑两千年鲁绣文化记忆。从针法演变到当代创新，从大师典作到个性定制，一站式触达齐鲁刺绣之美。
+      </p>
+      <div class="hero-meta">
+        <span><span class="dot" style="display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--vermilion);"></span>国家级非物质文化遗产</span>
+        <span>🎓 国创赛 2024 重点项目</span>
+        <span>🏛 山东工艺美术学院 · 联合出品</span>
+      </div>
+      <div class="hero-actions">
+        <a href="pages/preview.html" class="btn btn-primary">进入 3D 展厅 →</a>
+        <a href="pages/culture.html" class="btn btn-ghost">了解鲁绣文化</a>
+      </div>
+    </div>
+    <div class="hero-frame">
+      <div class="hero-hoop">
+        <span class="hero-tag t1"><span class="dot"></span>4000+ 绣样数据</span>
+        <span class="hero-tag t2"><span class="dot"></span>7 大经典针法</span>
+        <span class="hero-tag t3"><span class="dot"></span>AI 智能配色</span>
+        <span class="hero-tag t4"><span class="dot"></span>三维实时渲染</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 五大核心功能 -->
+<section class="section">
+  <h2 class="section-title">五大核心功能</h2>
+  <p class="section-sub">XIU DIAN · FIVE CORE FEATURES</p>
+  <div class="feature-grid">
+    <a href="pages/preview.html" class="feature-card accent">
+      <div class="feature-icon">🪡</div>
+      <h3 class="feature-title">3D 鲁绣预览</h3>
+      <p class="feature-desc">Three.js 实时渲染，360° 旋转、微距聚焦，看清每一针的肌理。</p>
+      <div class="feature-link">立即体验</div>
+    </a>
+    <a href="pages/culture.html" class="feature-card">
+      <div class="feature-icon">📜</div>
+      <h3 class="feature-title">文化典藏</h3>
+      <p class="feature-desc">两千年时间线，七大针法图谱，四件大师代表作高清还原。</p>
+      <div class="feature-link">走进历史</div>
+    </a>
+    <a href="pages/custom.html" class="feature-card">
+      <div class="feature-icon">🎨</div>
+      <h3 class="feature-title">AI 智能定制</h3>
+      <p class="feature-desc">选底料 / 配色 / 纹样三步生成你的专属绣样，AI 给出工艺建议。</p>
+      <div class="feature-link">开始创作</div>
+    </a>
+    <a href="pages/shop.html" class="feature-card">
+      <div class="feature-icon">🛍</div>
+      <h3 class="feature-title">精品商城</h3>
+      <p class="feature-desc">纯手工 / AI 辅助 / 文创衍生 / 限量典藏 四大系列，匠人直供。</p>
+      <div class="feature-link">浏览商品</div>
+    </a>
+    <a href="pages/social.html" class="feature-card">
+      <div class="feature-icon">💬</div>
+      <h3 class="feature-title">同好社区</h3>
+      <p class="feature-desc">绣友作品瀑布流，多平台一键分享，与传承人面对面交流。</p>
+      <div class="feature-link">加入我们</div>
+    </a>
+  </div>
+</section>
+
+<!-- 项目背景 -->
+<section class="section">
+  <h2 class="section-title">项目背景</h2>
+  <p class="section-sub">BACKGROUND · 古老技艺的数字新生</p>
+  <div class="bg-grid">
+    <div class="card bg-card">
+      <span class="label">项目来源</span>
+      <h3>国创赛 2024 · 重点项目</h3>
+      <p>立项编号 S202410431045，依托山东工艺美术学院非遗研究中心，聚焦鲁绣数字化传承与转化课题。</p>
+    </div>
+    <div class="card bg-card">
+      <span class="label">合作机构</span>
+      <h3>三方联合 · 产学研用</h3>
+      <p>山东工艺美术学院 · 济南鲁绣研究所 · 烟台手造工坊，集结非遗传承人、高校研究员与设计团队。</p>
+    </div>
+    <div class="card bg-card">
+      <span class="label">技术栈</span>
+      <h3>WebGL + AIGC + 区块链</h3>
+      <p>Three.js 三维实时渲染、Stable Diffusion 纹样生成、IPFS 数字版权存证，构建轻量级文化云平台。</p>
+    </div>
+    <div class="card bg-card">
+      <span class="label">产物形态</span>
+      <h3>Web · APP · 文创周边</h3>
+      <p>响应式网站、微信小程序、AR 体验包及联名实体衍生品，多端协同沉浸式触达年轻群体。</p>
+    </div>
+  </div>
+</section>
+
+<!-- 数据成果 -->
+<section class="section">
+  <h2 class="section-title">数据成果</h2>
+  <p class="section-sub">IMPACT · 以技术回报古老技艺</p>
+  <div class="stat-grid">
+    <div class="stat-card">
+      <div><span class="stat-num">4000</span><span class="stat-unit">+</span></div>
+      <div class="stat-label">采集绣样数据</div>
+    </div>
+    <div class="stat-card">
+      <div><span class="stat-num">19</span><span class="stat-unit">项</span></div>
+      <div class="stat-label">技术专利获批</div>
+    </div>
+    <div class="stat-card">
+      <div><span class="stat-num">92</span><span class="stat-unit">%</span></div>
+      <div class="stat-label">定制环节成本下降</div>
+    </div>
+    <div class="stat-card">
+      <div><span class="stat-num">30</span><span class="stat-unit">+</span></div>
+      <div class="stat-label">乡村匠人就业岗位</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider-pattern" style="max-width: var(--max-w); margin: 80px auto 0;"></div>
+
+<!-- Footer -->
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-col">
+      <h4>关于绣典云端</h4>
+      <p>「绣典云端」由国创赛团队联合非遗传承人共同打造，致力于以数字技术守护鲁绣文化基因，让两千年针线在云端继续延绵。</p>
+    </div>
+    <div class="footer-col">
+      <h4>站内导航</h4>
+      <ul>
+        <li><a href="index.html">首页</a></li>
+        <li><a href="pages/preview.html">3D 预览</a></li>
+        <li><a href="pages/culture.html">文化典藏</a></li>
+        <li><a href="pages/custom.html">AI 定制</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>合作机构</h4>
+      <ul>
+        <li>山东工艺美术学院</li>
+        <li>济南鲁绣研究所</li>
+        <li>烟台手造工坊</li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>联系我们</h4>
+      <ul>
+        <li>📮 xiudian@cloud.cn</li>
+        <li>📞 0531-8888-8888</li>
+        <li>📍 济南市历下区文化东路</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    © 2024 绣典云端 XIU DIAN CLOUD · 国创赛 S202410431045 · 鲁ICP 备 2024 0000 号
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>

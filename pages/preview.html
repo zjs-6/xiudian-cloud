@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>3D 鲁绣预览 · 绣典云端</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700;800;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/main.css">
+<link rel="stylesheet" href="../css/preview.css">
+</head>
+<body class="preview-body">
+
+<!-- 顶部导航（科技风） -->
+<header class="site-nav tech-nav">
+  <div class="nav-inner">
+    <a href="../index.html" class="brand">
+      <div class="brand-logo">绣</div>
+      <div class="brand-text">
+        <div class="b-main">绣典云端</div>
+        <div class="b-sub">3D · PREVIEW</div>
+      </div>
+    </a>
+    <ul class="nav-menu">
+      <li><a href="../index.html" data-nav="index">首页</a></li>
+      <li><a href="preview.html" data-nav="preview">3D 预览</a></li>
+      <li><a href="culture.html" data-nav="culture">文化典藏</a></li>
+      <li><a href="custom.html" data-nav="custom">AI 定制</a></li>
+      <li><a href="shop.html" data-nav="shop">精品商城</a></li>
+      <li><a href="social.html" data-nav="social">同好社区</a></li>
+      <li><a href="about.html" data-nav="about">关于我们</a></li>
+    </ul>
+    <a href="custom.html" class="nav-cta">AI 定制 →</a>
+  </div>
+</header>
+
+<!-- 三栏布局 -->
+<div class="preview-layout">
+
+  <!-- 左侧：作品信息 -->
+  <aside class="left-panel">
+    <div class="panel">
+      <div class="panel-title">作品信息 <span class="badge">No.001</span></div>
+      <div class="panel-body">
+        <div class="work-name" id="work-name">百蝶图</div>
+        <div class="work-author" id="work-author">济南鲁绣研究所 · 大师作品</div>
+        <div class="info-row"><span class="k">题材</span><span class="v" id="info-theme">花鸟</span></div>
+        <div class="info-row"><span class="k">主要针法</span><span class="v" id="info-craft">衣线绣 / 打籽绣</span></div>
+        <div class="info-row"><span class="k">尺寸</span><span class="v">60 × 80 cm</span></div>
+        <div class="info-row"><span class="k">材质</span><span class="v" id="info-mat">真丝 / 桑蚕丝线</span></div>
+        <div class="info-row"><span class="k">工期</span><span class="v">约 280 工时</span></div>
+        <div class="info-row"><span class="k">市场价值</span><span class="v gold" id="info-price">¥ 28,000</span></div>
+        <div class="work-desc" id="work-desc">
+          百蝶纷飞，工笔写意，以衣线绣表现蝶翼薄如蝉翼，配以打籽绣点出花蕊立体感。源自清末鲁绣大师之手，被誉为「齐鲁双绝」之一。
+        </div>
+      </div>
+    </div>
+
+    <div class="panel" style="margin-top:16px;">
+      <div class="panel-title">文化背景</div>
+      <div class="panel-body">
+        <p style="font-size:12px; line-height:1.85; color:rgba(230,243,255,0.7);">
+          鲁绣源自春秋齐鲁，与苏、湘、粤并称四大名绣。以「衣线绣」为代表，融衣纹与绣理为一体，针法雄浑大气，色彩对比强烈，体现齐鲁文化「正大刚健」的审美气韵。
+        </p>
+      </div>
+    </div>
+  </aside>
+
+  <!-- 中央：3D 视口 -->
+  <main class="panel stage">
+    <canvas id="three-canvas"></canvas>
+
+    <!-- HUD 装饰角 -->
+    <div class="hud-corner tl"></div>
+    <div class="hud-corner tr"></div>
+    <div class="hud-corner bl"></div>
+    <div class="hud-corner br"></div>
+
+    <!-- 顶部状态条 -->
+    <div class="hud-top-bar">
+      <span class="live"></span>
+      <span id="hud-craft">衣线绣 · 桑蚕丝</span>
+      <span style="opacity:0.5;">|</span>
+      <span id="hud-mode">日光模式</span>
+    </div>
+
+    <!-- 左下角统计 -->
+    <div class="hud-stats">
+      <div><span class="stat-label">FPS</span><span class="stat-value" id="stat-fps">--</span></div>
+      <div><span class="stat-label">顶点</span><span class="stat-value" id="stat-verts">--</span></div>
+      <div><span class="stat-label">材质</span><span class="stat-value" id="stat-mat">silk</span></div>
+      <div><span class="stat-label">视角</span><span class="stat-value" id="stat-view">前视图</span></div>
+    </div>
+
+    <!-- 右下角操作提示 -->
+    <div class="hud-help">
+      <div><span class="key">L</span> 左键旋转</div>
+      <div><span class="key">⊕</span> 滚轮缩放</div>
+      <div><span class="key">R</span> 右键平移</div>
+    </div>
+
+    <!-- 加载动画 -->
+    <div class="loader" id="loader">
+      <div class="loader-ring"></div>
+      <div class="loader-text">正在加载绣品几何…</div>
+      <div class="loader-progress"><div></div></div>
+    </div>
+  </main>
+
+  <!-- 右侧：控制面板 -->
+  <aside class="right-panel">
+
+    <div class="panel">
+      <div class="panel-title">视角控制</div>
+      <div class="panel-body">
+        <div class="ctrl-group">
+          <button class="ctrl-btn active" data-view="front"><span class="ic">▣</span>正面</button>
+          <button class="ctrl-btn" data-view="angle"><span class="ic">◈</span>45°</button>
+          <button class="ctrl-btn" data-view="top"><span class="ic">▦</span>俯视</button>
+          <button class="ctrl-btn" data-view="macro"><span class="ic">◉</span>微距</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-title">光照模式</div>
+      <div class="panel-body">
+        <div class="ctrl-group">
+          <button class="ctrl-btn active" data-light="day"><span class="ic">☀</span>日光</button>
+          <button class="ctrl-btn" data-light="warm"><span class="ic">🪔</span>暖灯</button>
+          <button class="ctrl-btn" data-light="cool"><span class="ic">❄</span>冷光</button>
+          <button class="ctrl-btn" data-light="spot"><span class="ic">◎</span>微距聚光</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-title">材质切换</div>
+      <div class="panel-body">
+        <div class="swatch-grid">
+          <div class="swatch silk active" data-mat="silk" title="桑蚕丝"></div>
+          <div class="swatch gold" data-mat="gold" title="金线"></div>
+          <div class="swatch silver" data-mat="silver" title="银线"></div>
+          <div class="swatch matte" data-mat="matte" title="亚光"></div>
+          <div class="swatch gloss" data-mat="gloss" title="高光"></div>
+          <div class="swatch thread" data-mat="thread" title="朱红线"></div>
+        </div>
+        <div class="swatch-name" id="swatch-name">桑蚕丝</div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-title">微调控制</div>
+      <div class="panel-body">
+        <div class="slider-row">
+          <label>缩放</label>
+          <input type="range" id="slider-zoom" min="3" max="12" value="6" step="0.1">
+          <span class="val" id="val-zoom">6.0</span>
+        </div>
+        <div class="slider-row">
+          <label>旋转</label>
+          <input type="range" id="slider-rot" min="0" max="360" value="0" step="1">
+          <span class="val" id="val-rot">0°</span>
+        </div>
+        <div class="slider-row">
+          <label>亮度</label>
+          <input type="range" id="slider-light" min="0.2" max="3" value="1.2" step="0.1">
+          <span class="val" id="val-light">1.2</span>
+        </div>
+      </div>
+    </div>
+
+  </aside>
+
+  <!-- 底部缩略图 -->
+  <footer class="panel thumbs">
+    <div class="thumbs-inner" id="thumbs-list">
+      <div class="thumb-card active" data-work="peony">
+        <div class="thumb-vis tv-peony">牡</div>
+        <div class="thumb-label">牡丹图</div>
+      </div>
+      <div class="thumb-card" data-work="butter">
+        <div class="thumb-vis tv-butter">蝶</div>
+        <div class="thumb-label">百蝶图</div>
+      </div>
+      <div class="thumb-card" data-work="fish">
+        <div class="thumb-vis tv-fish">鲤</div>
+        <div class="thumb-label">九鲤图</div>
+      </div>
+      <div class="thumb-card" data-work="plum">
+        <div class="thumb-vis tv-plum">梅</div>
+        <div class="thumb-label">寒梅图</div>
+      </div>
+      <div class="thumb-card" data-work="crane">
+        <div class="thumb-vis tv-crane">鹤</div>
+        <div class="thumb-label">松鹤图</div>
+      </div>
+      <div class="thumb-card" data-work="dragon">
+        <div class="thumb-vis tv-dragon">龙</div>
+        <div class="thumb-label">龙凤呈祥</div>
+      </div>
+    </div>
+  </footer>
+
+</div>
+
+<!-- Three.js UMD (双击 file:// 也能加载) -->
+<script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.149.0/examples/js/controls/OrbitControls.js"></script>
+<script src="../js/main.js"></script>
+<script src="../js/preview.js"></script>
+</body>
+</html>

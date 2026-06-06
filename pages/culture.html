@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>文化典藏 · 绣典云端</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700;800;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/main.css">
+<style>
+/* 顶部介绍卡 */
+.intro-card { background: linear-gradient(160deg, #fff, var(--silk-paper)); border: 1px solid rgba(212,164,54,0.3); border-radius: 18px; padding: 36px 40px; margin-bottom: 56px; box-shadow: 0 8px 24px rgba(45,36,25,0.06); position: relative; overflow: hidden; }
+.intro-card::before { content:"鲁"; position: absolute; right: -20px; bottom: -40px; font-family: var(--font-serif); font-size: 200px; color: rgba(200,57,43,0.05); font-weight: 900; }
+.intro-card .title { font-family: var(--font-serif); font-size: 26px; color: var(--ink); letter-spacing: 3px; margin-bottom: 14px; }
+.intro-card .title::before { content: "❖ "; color: var(--vermilion); }
+.intro-card p { font-size: 15px; line-height: 2; color: var(--ink-light); max-width: 900px; }
+
+/* ---------- 时间线 ---------- */
+.timeline { position: relative; max-width: 900px; margin: 0 auto 80px; padding: 30px 0; }
+.timeline::before { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 2px; background: linear-gradient(180deg, var(--gold), var(--vermilion)); transform: translateX(-50%); }
+.tl-item { position: relative; display: grid; grid-template-columns: 1fr 60px 1fr; gap: 20px; margin-bottom: 50px; }
+.tl-item .tl-content { background: #fff; border: 1px solid rgba(212,164,54,0.3); border-radius: 14px; padding: 20px 24px; box-shadow: 0 4px 14px rgba(45,36,25,0.06); transition: all .3s; }
+.tl-item .tl-content:hover { transform: translateY(-4px); border-color: var(--gold); box-shadow: 0 12px 30px rgba(45,36,25,0.12); }
+.tl-item:nth-child(odd) .tl-content { grid-column: 1; text-align: right; }
+.tl-item:nth-child(even) .tl-content { grid-column: 3; text-align: left; }
+.tl-item .tl-dot { grid-column: 2; display: flex; align-items: center; justify-content: center; }
+.tl-item .tl-dot span { width: 22px; height: 22px; border-radius: 50%; background: linear-gradient(135deg, var(--vermilion), var(--gold)); border: 4px solid var(--silk-bg); box-shadow: 0 0 0 2px var(--vermilion), 0 4px 12px rgba(200,57,43,0.3); }
+.tl-era { font-family: var(--font-serif); font-size: 20px; color: var(--vermilion); letter-spacing: 2px; margin-bottom: 6px; }
+.tl-year { font-size: 12px; color: var(--ink-soft); letter-spacing: 2px; margin-bottom: 10px; }
+.tl-desc { font-size: 13px; line-height: 1.85; color: var(--ink-light); }
+
+/* ---------- 7 大技法 ---------- */
+.craft-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 22px; margin-bottom: 80px; }
+.craft-card { border-radius: 16px; padding: 28px 22px; color: #fff; position: relative; overflow: hidden; min-height: 240px; display: flex; flex-direction: column; justify-content: space-between; cursor: pointer; transition: all .35s; box-shadow: 0 8px 20px rgba(0,0,0,0.12); }
+.craft-card:hover { transform: translateY(-6px) scale(1.02); box-shadow: 0 18px 38px rgba(0,0,0,0.2); }
+.craft-card::before { content: ""; position: absolute; inset: 0; background: linear-gradient(160deg, rgba(255,255,255,0.18), transparent 60%); pointer-events: none; }
+.craft-card .num { font-family: var(--font-serif); font-size: 56px; font-weight: 900; opacity: 0.4; line-height: 1; letter-spacing: -2px; }
+.craft-card .cname { font-family: var(--font-serif); font-size: 26px; letter-spacing: 4px; font-weight: 700; }
+.craft-card .csub { font-size: 12px; opacity: 0.8; letter-spacing: 2px; margin-top: 4px; }
+.craft-card .cdesc { font-size: 12px; line-height: 1.8; margin-top: 14px; opacity: 0.9; }
+.cv-c1 { background: linear-gradient(135deg, #C8392B, #9C2A20); }
+.cv-c2 { background: linear-gradient(135deg, #D4A436, #9F7B1B); }
+.cv-c3 { background: linear-gradient(135deg, #2D6E5B, #1A4538); }
+.cv-c4 { background: linear-gradient(135deg, #6B4FBB, #3D2A8C); }
+.cv-c5 { background: linear-gradient(135deg, #B8860B, #6F4F2B); }
+.cv-c6 { background: linear-gradient(135deg, #C76A4E, #8C3D26); }
+.cv-c7 { background: linear-gradient(135deg, #2A5298, #0A1838); }
+
+/* ---------- 代表作 ---------- */
+.gallery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 22px; }
+.gallery-card { background: #fff; border: 1px solid rgba(212,164,54,0.3); border-radius: 14px; overflow: hidden; transition: all .3s; cursor: pointer; }
+.gallery-card:hover { transform: translateY(-4px); border-color: var(--gold); box-shadow: 0 14px 36px rgba(45,36,25,0.12); }
+.gallery-card .g-vis { aspect-ratio: 1; display: flex; align-items: center; justify-content: center; font-family: var(--font-serif); font-size: 80px; color: #fff; text-shadow: 0 6px 16px rgba(0,0,0,0.25); position: relative; overflow: hidden; }
+.gallery-card .g-vis::after { content: ""; position: absolute; inset: 0; border: 6px solid rgba(255,255,255,0.15); border-radius: 0; box-shadow: inset 0 0 40px rgba(0,0,0,0.3); }
+.gallery-card .g-info { padding: 16px 18px; }
+.gallery-card .g-name { font-family: var(--font-serif); font-size: 18px; color: var(--ink); letter-spacing: 2px; margin-bottom: 4px; }
+.gallery-card .g-meta { font-size: 12px; color: var(--ink-soft); letter-spacing: 1px; }
+.gv-1 { background: radial-gradient(circle at 50% 40%, #FFD700 0 30%, #C8392B 30% 70%, #2D2419); }
+.gv-2 { background: radial-gradient(circle at 50% 40%, #FFB6C1 0 30%, #FF6B9D 30% 70%, #2D2419); }
+.gv-3 { background: radial-gradient(circle at 50% 40%, #FF6347 0 30%, #C8392B 30% 70%, #0E1E3A); }
+.gv-4 { background: radial-gradient(circle at 50% 40%, #FFFFFF 0 30%, #DCDCDC 30% 70%, #2A5298); }
+
+@media (max-width: 720px) {
+  .tl-item { grid-template-columns: 30px 1fr; }
+  .timeline::before { left: 15px; }
+  .tl-item:nth-child(odd) .tl-content,
+  .tl-item:nth-child(even) .tl-content { grid-column: 2; text-align: left; }
+  .tl-item .tl-dot { grid-column: 1; }
+}
+</style>
+</head>
+<body>
+
+<header class="site-nav">
+  <div class="nav-inner">
+    <a href="../index.html" class="brand">
+      <div class="brand-logo">绣</div>
+      <div class="brand-text"><div class="b-main">绣典云端</div><div class="b-sub">XIU DIAN · CLOUD</div></div>
+    </a>
+    <ul class="nav-menu">
+      <li><a href="../index.html" data-nav="index">首页</a></li>
+      <li><a href="preview.html" data-nav="preview">3D 预览</a></li>
+      <li><a href="culture.html" data-nav="culture">文化典藏</a></li>
+      <li><a href="custom.html" data-nav="custom">AI 定制</a></li>
+      <li><a href="shop.html" data-nav="shop">精品商城</a></li>
+      <li><a href="social.html" data-nav="social">同好社区</a></li>
+      <li><a href="about.html" data-nav="about">关于我们</a></li>
+    </ul>
+    <a href="preview.html" class="nav-cta">3D 体验 →</a>
+  </div>
+</header>
+
+<main class="page">
+  <div class="page-header">
+    <h1 class="page-title">文化典藏</h1>
+    <p class="page-subtitle">CULTURE · 两千年针线传承 · 齐鲁文化基因</p>
+  </div>
+
+  <!-- 介绍卡 -->
+  <div class="intro-card">
+    <div class="title">鲁绣两千年</div>
+    <p>鲁绣，又称「衣线绣」，源起春秋战国之齐鲁，以其雄浑大气、色彩饱满、寓意吉祥而独立于苏、湘、粤之外，自成一脉。两千余年来，鲁绣随着齐鲁文化的演进而不断融合礼乐、儒道、民俗与商贸基因，形成了「正大刚健、雅俗共赏」的独特审美。今日，我们以数字技术为鲁绣立传，让每一针每一线都能跨越时空，被新时代的目光所读懂。</p>
+  </div>
+
+  <!-- 时间线 -->
+  <h2 class="section-title">历史脉络</h2>
+  <p class="section-sub">TIMELINE · 自春秋至当代</p>
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-content">
+        <div class="tl-era">春秋齐绣</div>
+        <div class="tl-year">770 BC — 221 BC</div>
+        <div class="tl-desc">齐鲁为东方礼乐之邦，刺绣已用于王公贵族服饰。《诗经》载「素衣朱绣」即指齐绣之朱红配丝。</div>
+      </div>
+      <div class="tl-dot"><span></span></div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot"><span></span></div>
+      <div class="tl-content">
+        <div class="tl-era">汉代衣线绣</div>
+        <div class="tl-year">202 BC — 220 AD</div>
+        <div class="tl-desc">长沙马王堆出土汉绣多受齐鲁工艺影响。"衣线绣" 技法成熟：将丝线染色后绣于织物之上，色彩浑厚。</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-content">
+        <div class="tl-era">唐宋鼎盛</div>
+        <div class="tl-year">618 AD — 1279 AD</div>
+        <div class="tl-desc">济南、青州成为鲁绣主产区，皇室贡品频出。盘金、雕平、打籽等针法臻于成熟，与文人画结合。</div>
+      </div>
+      <div class="tl-dot"><span></span></div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot"><span></span></div>
+      <div class="tl-content">
+        <div class="tl-era">明清典藏</div>
+        <div class="tl-year">1368 AD — 1911 AD</div>
+        <div class="tl-desc">鲁绣与苏、湘、粤并列「四大名绣」。烟台、潍坊、青州三大工坊鼎立，《百蝶图》《九鲤图》皆出此期。</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-content">
+        <div class="tl-era">当代新生</div>
+        <div class="tl-year">2008 至今</div>
+        <div class="tl-desc">入选国家级非物质文化遗产名录。借助 Web3D、AIGC、电商等新技术，鲁绣正在走向更广阔的当代生活。</div>
+      </div>
+      <div class="tl-dot"><span></span></div>
+    </div>
+  </div>
+
+  <!-- 七大技法 -->
+  <h2 class="section-title">七大经典针法</h2>
+  <p class="section-sub">CRAFTS · 千年针法图谱</p>
+  <div class="craft-grid">
+    <div class="craft-card cv-c1">
+      <div><div class="num">01</div></div>
+      <div>
+        <div class="cname">衣线绣</div>
+        <div class="csub">YI XIAN · 鲁绣之魂</div>
+        <div class="cdesc">将丝线染色后绣于衣料，色彩浑厚、线条遒劲，被誉为「鲁绣之魂」。</div>
+      </div>
+    </div>
+    <div class="craft-card cv-c2">
+      <div><div class="num">02</div></div>
+      <div>
+        <div class="cname">发丝绣</div>
+        <div class="csub">FA SI · 细若游丝</div>
+        <div class="cdesc">以人发为线，细若游丝，多用于绣制人物五官与微观题材，需顶尖匠人方能驾驭。</div>
+      </div>
+    </div>
+    <div class="craft-card cv-c3">
+      <div><div class="num">03</div></div>
+      <div>
+        <div class="cname">雕平绣</div>
+        <div class="csub">DIAO PING · 浮雕质感</div>
+        <div class="cdesc">绣面平整如雕，层次分明，常用于山水题材，可表现石头、水浪的立体感。</div>
+      </div>
+    </div>
+    <div class="craft-card cv-c4">
+      <div><div class="num">04</div></div>
+      <div>
+        <div class="cname">打籽绣</div>
+        <div class="csub">DA ZI · 颗粒立体</div>
+        <div class="cdesc">线头打结成籽，颗粒密布，常用于花蕊、果实的点缀，触感立体如刺。</div>
+      </div>
+    </div>
+    <div class="craft-card cv-c5">
+      <div><div class="num">05</div></div>
+      <div>
+        <div class="cname">盘金绣</div>
+        <div class="csub">PAN JIN · 富丽华贵</div>
+        <div class="cdesc">以金银线盘绕固定，常用于龙凤、宫廷器物，金光熠熠，富贵典雅。</div>
+      </div>
+    </div>
+    <div class="craft-card cv-c6">
+      <div><div class="num">06</div></div>
+      <div>
+        <div class="cname">锁绣</div>
+        <div class="csub">SUO XIU · 链珠相扣</div>
+        <div class="cdesc">针针相扣如锁链，常用于勾勒图案轮廓，绣面整齐紧密，最古老针法之一。</div>
+      </div>
+    </div>
+    <div class="craft-card cv-c7">
+      <div><div class="num">07</div></div>
+      <div>
+        <div class="cname">网绣</div>
+        <div class="csub">WANG XIU · 朦胧雪意</div>
+        <div class="cdesc">以经纬交错织成网状，留出空隙，可表现纱、雪、雾的朦胧美感。</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 代表作 -->
+  <h2 class="section-title">大师代表作</h2>
+  <p class="section-sub">MASTERPIECES · 鲁绣典藏精品</p>
+  <div class="gallery-grid">
+    <a class="gallery-card" href="preview.html">
+      <div class="g-vis gv-1">龙凤</div>
+      <div class="g-info">
+        <div class="g-name">龙凤呈祥</div>
+        <div class="g-meta">明 · 盘金绣 / 打籽绣 · 88,000 元</div>
+      </div>
+    </a>
+    <a class="gallery-card" href="preview.html">
+      <div class="g-vis gv-2">蝶</div>
+      <div class="g-info">
+        <div class="g-name">百蝶图</div>
+        <div class="g-meta">清末 · 衣线绣 / 打籽绣 · 28,000 元</div>
+      </div>
+    </a>
+    <a class="gallery-card" href="preview.html">
+      <div class="g-vis gv-3">鲤</div>
+      <div class="g-info">
+        <div class="g-name">九鲤图</div>
+        <div class="g-meta">清 · 雕平绣 / 锁绣 · 36,000 元</div>
+      </div>
+    </a>
+    <a class="gallery-card" href="preview.html">
+      <div class="g-vis gv-4">鹤</div>
+      <div class="g-info">
+        <div class="g-name">松鹤图</div>
+        <div class="g-meta">民国 · 衣线绣 / 盘金绣 · 42,000 元</div>
+      </div>
+    </a>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-col"><h4>关于绣典云端</h4><p>「绣典云端」由国创赛团队联合非遗传承人共同打造，致力于以数字技术守护鲁绣文化基因。</p></div>
+    <div class="footer-col"><h4>站内导航</h4><ul><li><a href="../index.html">首页</a></li><li><a href="preview.html">3D 预览</a></li><li><a href="culture.html">文化典藏</a></li><li><a href="custom.html">AI 定制</a></li></ul></div>
+    <div class="footer-col"><h4>合作机构</h4><ul><li>山东工艺美术学院</li><li>济南鲁绣研究所</li><li>烟台手造工坊</li></ul></div>
+    <div class="footer-col"><h4>联系我们</h4><ul><li>📮 xiudian@cloud.cn</li><li>📞 0531-8888-8888</li></ul></div>
+  </div>
+  <div class="footer-bottom">© 2024 绣典云端 · 国创赛 S202410431045</div>
+</footer>
+
+<script src="../js/main.js"></script>
+</body>
+</html>
